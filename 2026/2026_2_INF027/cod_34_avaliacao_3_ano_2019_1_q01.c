@@ -7,7 +7,7 @@ int main(){
     char texto[T];
     char txt_alt[T];
     printf("Qual o texto: ");
-    fgets(texto,100,stdin);
+    fgets(texto,T,stdin);
 
     int p = 0;
     int q = 0;
@@ -34,7 +34,23 @@ int main(){
     }
     printf("texto sem espaços e ordenado é: %s\n",txt_alt);
 
-    q = 0;
+    
+    p = 1;
+    char atual = txt_alt[0];
+    char prox;
+    while(txt_alt[p]!='\0'){
+
+        prox = txt_alt[p];
+        if(prox==atual || atual+1==prox){
+           p =p+1;
+        }
+        else{
+            printf(":%c",atual);
+        }
+        atual = prox;
+        p = p+1;
+    }
+
 
 
 }
