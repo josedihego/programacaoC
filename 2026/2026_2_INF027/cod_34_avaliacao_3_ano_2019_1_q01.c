@@ -19,6 +19,7 @@ int main(){
         p = p +1;
     }
     txt_alt[q]= '\0';
+    txt_alt[q+1]= '\0';
     printf("texto sem espaços é: %s\n",txt_alt);
 
     // insetion sort: algoritmo de ordenação por inserção
@@ -34,23 +35,31 @@ int main(){
     }
     printf("texto sem espaços e ordenado é: %s\n",txt_alt);
 
-    
-    p = 1;
-    char atual = txt_alt[0];
-    char prox;
-    while(txt_alt[p]!='\0'){
 
-        prox = txt_alt[p];
-        if(prox==atual || atual+1==prox){
-           p =p+1;
-        }
-        else{
-            printf(":%c",atual);
+    //iron maiden
+    //adeiimnnor
+    //a:a d:e i:i m:o r:r
+
+    char atual = txt_alt[0];
+    int i = 1;
+
+    while(txt_alt[i]!='\0'){
+        char prox = txt_alt[i];
+        printf("%c",atual);
+        while(atual==prox || atual+1==prox){
+            i = i+1;
+            atual = prox;
+            prox = txt_alt[i];
         }
         atual = prox;
-        p = p+1;
+        printf(":%c ",txt_alt[i-1]);
+        i = i+1;
+        
     }
-
+    if(txt_alt[i-1]!='\0'){
+        printf("%c:%c",txt_alt[i-1],txt_alt[i-1]);
+    }
+    printf("\n");
 
 
 }
